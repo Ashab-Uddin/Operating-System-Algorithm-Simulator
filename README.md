@@ -5,31 +5,32 @@ A menu-driven **Bash** application that simulates CPU scheduling, memory managem
 ![Bash](https://img.shields.io/badge/Bash-4.3%2B-4EAA25?logo=gnubash&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Linux-blue)
 
+**Course:** CSE 402, Operating System Lab (Section 232_D6, Fall 2026)  
+**Course Teacher:** Sanjida Akter  
+**Institution:** Department of CSE, Green University of Bangladesh
+
 ## Table of Contents
 
-- [Features](#features)
-- [Algorithms](#algorithms)
-- [Requirements](#requirements)
-- [Getting Started](#getting-started)
-- [Usage](#usage)
-- [Input Files](#input-files)
-- [Sample Results](#sample-results)
-- [Project Structure](#project-structure)
-- [Limitations](#limitations)
-- [Future Work](#future-work)
-- [Authors](#authors)
+1. [Overview](#overview)
+   - [Algorithms](#algorithms)
+   - [Features](#features)
+2. [Getting Started](#getting-started)
+   - [Requirements](#requirements)
+   - [Run the Simulator](#run-the-simulator)
+3. [Usage](#usage)
+   - [Menu Steps](#menu-steps)
+   - [Input Files](#input-files)
+   - [Input Limits](#input-limits)
+4. [Sample Results](#sample-results)
+5. [Project Structure](#project-structure)
+6. [Limitations and Future Work](#limitations-and-future-work)
+7. [Authors](#authors)
 
-## Features
+---
 
-- Manual input or file input, with a preview and edit option before running
-- Input validation with clear error messages
-- Gantt charts, memory block diagrams and page frame views
-- A reason shown for each decision
-- Compare mode with bar charts that highlight the best result
-- Adjustable animation speed and step-by-step mode
-- Option to save results to `report.txt`
+## Overview
 
-## Algorithms
+### Algorithms
 
 | Category | Algorithms | Metrics |
 |---|---|---|
@@ -37,18 +38,35 @@ A menu-driven **Bash** application that simulates CPU scheduling, memory managem
 | Memory Management | First Fit, Best Fit, Worst Fit, MFT, MVT | Allocation, utilisation, fragmentation |
 | Page Replacement | FIFO, LRU | Page faults, hits, hit and fault ratio |
 
-In Priority scheduling, **a lower number means a higher priority**.
+> In Priority scheduling, **a lower number means a higher priority**.
 
-## Requirements
+### Features
+
+**Input**
+- Manual or file input, with a preview and edit option before running
+- Input validation with clear error messages
+
+**Output**
+- Gantt charts, memory block diagrams and page frame views
+- A reason shown for each decision
+- Compare mode with bar charts that highlight the best result
+
+**Controls**
+- Adjustable animation speed and step-by-step mode
+- Option to save results to `report.txt`
+
+---
+
+## Getting Started
+
+### Requirements
 
 - Linux (or WSL on Windows)
-- Bash 4.3 or newer
+- Bash 4.3 or newer (check with `bash --version`)
 - Standard tools: `awk`, `grep`, `sed`, `tr`, `sort`
 - A terminal with ANSI colour and UTF-8 support
 
-Check your Bash version with `bash --version`.
-
-## Getting Started
+### Run the Simulator
 
 Open a terminal in the project folder and run:
 
@@ -63,7 +81,11 @@ chmod +x simulator.sh
 ./simulator.sh
 ```
 
+---
+
 ## Usage
+
+### Menu Steps
 
 1. Choose a category from the main menu:
 
@@ -82,7 +104,7 @@ chmod +x simulator.sh
 
 Press `Ctrl+C` in a menu to exit.
 
-## Input Files
+### Input Files
 
 Edit the files in `data/` to use your own values. Separate list items with spaces.
 
@@ -110,6 +132,8 @@ pages=1 2 3 4 1 2 5 1 2 3 4 5
 frames=3
 ```
 
+### Input Limits
+
 | Value | Allowed range |
 |---|---|
 | Number of CPU processes | 1 to 20 |
@@ -120,11 +144,13 @@ frames=3
 | Page references | 1 to 50 values, each 0 to 999 |
 | Frames | 1 to 10 |
 
+---
+
 ## Sample Results
 
 Results for the sample data above.
 
-**CPU scheduling**
+### CPU Scheduling
 
 | Algorithm | Avg. Waiting | Avg. Turnaround | Avg. Response |
 |---|---|---|---|
@@ -133,7 +159,7 @@ Results for the sample data above.
 | Priority | 3.00 | 13.00 | 3.00 |
 | Round Robin | 5.67 | 15.67 | 3.67 |
 
-**Memory management**
+### Memory Management
 
 | Technique | Allocated | Utilisation |
 |---|---|---|
@@ -143,16 +169,18 @@ Results for the sample data above.
 | MFT | 2 of 4 | 32.40% |
 | MVT | 3 of 4 | 74.10% |
 
-The fit algorithms use the block list, while MFT and MVT use the total memory, so compare the two groups separately.
+> The fit algorithms use the block list, while MFT and MVT use the total memory, so compare the two groups separately.
 
-**Page replacement**
+### Page Replacement
 
 | Algorithm | Faults (3 frames) | Faults (4 frames) |
 |---|---|---|
 | FIFO | 9 | 10 |
 | LRU | 10 | 8 |
 
-FIFO has more faults with more frames here. This is known as **Belady's Anomaly**.
+> FIFO has more faults with more frames here. This is known as **Belady's Anomaly**.
+
+---
 
 ## Project Structure
 
@@ -181,27 +209,29 @@ FIFO has more faults with more frames here. This is known as **Belady's Anomaly*
     └── page.txt
 ```
 
-## Limitations
+---
 
-- All processes are assumed to arrive at time 0.
+## Limitations and Future Work
+
+| Current limitation | Planned improvement |
+|---|---|
+| All processes are assumed to arrive at time 0 | Add arrival time |
+| No preemptive SJF or preemptive Priority | Add preemptive scheduling |
+| No LFU or Optimal page replacement | Add LFU and Optimal |
+| No memory compaction | Add compaction for MVT |
+
+**Other limitations**
 - Context switching time is ignored.
 - Each memory block holds only one process in the fit algorithms.
-- Preemptive SJF, preemptive Priority, LFU and Optimal page replacement are not included.
 
-## Future Work
-
-- Arrival time and preemptive scheduling
-- LFU and Optimal page replacement
-- Memory compaction for MVT
+**Other planned features**
 - Disk scheduling, deadlock detection and semaphore simulation
+
+---
 
 ## Authors
 
 | Name |
-|---|---|
+|---|
 | Ashab Uddin |
 | Rukonuzzaman Topu |
-
-**Course:** CSE 402, Operating System Lab (Section 232_D6, Fall 2026)  
-**Course Teacher:** Sanjida Akter  
-**Institution:** Department of CSE, Green University of Bangladesh
