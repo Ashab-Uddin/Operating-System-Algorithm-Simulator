@@ -1,0 +1,25 @@
+----- 25-12-2026 16:18 -----
+
+===== FCFS CPU Scheduling =====
+FCFS: processes run in arrival order. Simple, but long jobs delay the rest.
+
+CPU Execution:
+  Reason: P1 came first, so it runs now.
+  t=0    P1   ████████████████████████ -> 24
+  Reason: P2 came first, so it runs now.
+  t=24   P2   ███ -> 27
+  Reason: P3 came first, so it runs now.
+  t=27   P3   ███ -> 30
+
+Gantt Chart:
+  |▒▒▒▒▒P1▒▒▒▒▒|▒▒P2▒▒|▒▒P3▒▒|
+  0           24     27     30
+
+Process	BT	WT	TAT
+P1	24	0	24
+P2	3	24	27
+P3	3	27	30
+
+Average Waiting Time = 17.00
+Average Turnaround Time = 27.00
+Average Response Time = 17.00

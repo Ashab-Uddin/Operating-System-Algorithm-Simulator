@@ -1,0 +1,4 @@
+block=100 500 200 300 600
+process=212 417 112 426
+total=1000
+partition=300
