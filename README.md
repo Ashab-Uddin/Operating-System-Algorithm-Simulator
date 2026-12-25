@@ -197,7 +197,7 @@ FIFO has more faults with more frames here. This is known as **Belady's Anomaly*
 
 ## Authors
 
-| Name | ID |
+| Name |
 |---|---|
 | Ashab Uddin |
 | Rukonuzzaman Topu |
