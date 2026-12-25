@@ -199,8 +199,8 @@ FIFO has more faults with more frames here. This is known as **Belady's Anomaly*
 
 | Name | ID |
 |---|---|
-| Ashab Uddin | 232002274 |
-| Rukonuzzaman Topu | 232002280 |
+| Ashab Uddin |
+| Rukonuzzaman Topu |
 
 **Course:** CSE 402, Operating System Lab (Section 232_D6, Fall 2026)  
 **Course Teacher:** Sanjida Akter  
